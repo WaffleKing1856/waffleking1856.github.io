@@ -1720,3 +1720,106 @@ iframe {
     padding-bottom: 2rem;
   }
 }
+
+/* ============ PHONE: one continuous scroll, no fixed heights ============ */
+@media (max-width: 767px) {
+  body { overflow-x: clip; }
+  img, video, iframe { max-width: 100%; }
+
+  /* Drop fixed desktop heights so content flows naturally */
+  .main_pages,
+  .stories-page__img,
+  .stories-page__img img,
+  .stories-page__img video,
+  .about__image,
+  .outro__image,
+  .outro__container,
+  .testimonial__container img,
+  .item-testimonial__img {
+    min-height: 0 !important;
+  }
+  .stories-page__img,
+  .about__image,
+  .outro__image {
+    height: auto !important;
+  }
+  .stories-page__img img,
+  .stories-page__img video,
+  .about__image img,
+  .outro__image img {
+    height: auto !important;
+    max-height: 70vh;
+    object-fit: contain;
+  }
+  .stories-page__img iframe {
+    height: auto !important;
+    aspect-ratio: 9 / 16;
+    max-height: 70vh;
+  }
+
+  /* Tighten the big desktop gaps */
+  .page__main,
+  .main,
+  .main_home {
+    padding-bottom: 0 !important;
+  }
+  .main__container_pages,
+  .stories__container,
+  .about__container,
+  .testimonial__container,
+  .outro__container,
+  .stories-page__container,
+  .testimonials-page__container,
+  .main__container {
+    padding-top: 56px !important;
+    padding-bottom: 56px !important;
+  }
+  .main__container_pages {
+    padding-top: 150px !important;
+  }
+  .stories-page__container,
+  .testimonials-page__container {
+    padding-top: 56px !important;
+  }
+  .stories-page__item,
+  .stories-page__item:not(:last-child) {
+    margin-bottom: 48px !important;
+    padding-bottom: 48px !important;
+  }
+  .stories-page__column {
+    flex-direction: column !important;
+    gap: 24px !important;
+    align-items: stretch !important;
+  }
+  .stories-page__text {
+    margin-bottom: 0 !important;
+    max-width: 100% !important;
+  }
+  .stories-page__img {
+    max-width: 100% !important;
+    width: 100% !important;
+  }
+
+  /* Buttons and text fit the screen */
+  .main__button,
+  .button,
+  .btn,
+  .item-testimonial__button {
+    max-width: 100%;
+  }
+  .main__text,
+  .main__text_pages,
+  .stories-page__text,
+  .item-testimonial__text {
+    max-width: 100% !important;
+    word-break: normal;
+    overflow-wrap: break-word;
+  }
+}
+
+/* Keep the home hero clear of the fixed header on phones */
+@media (max-width: 767px) {
+  .main .main__container {
+    padding-top: 130px !important;
+  }
+}
