@@ -1834,7 +1834,26 @@ iframe {
 }
 
 /* Life photos (phones) */
-.life-gallery { padding: 8px 24px 48px; }
-.life-gallery__item { margin: 0 0 40px; }
-.life-gallery img { display: block; width: 100%; height: auto; border-radius: 16px; }
-.life-gallery figcaption { margin-top: 14px; text-align: center; font-size: 16px; line-height: 1.5; }
+.life-gallery {
+  padding: 0 24px 48px;
+  margin-top: -1.5rem;
+}
+.life-gallery__item {
+  margin: 0 auto 3rem;
+  max-width: 30rem;
+}
+.life-gallery img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center 30%;
+  border-radius: 16px;
+}
+.life-gallery figcaption {
+  margin-top: 1rem;
+  font-size: 1rem;
+  line-height: 150%;
+  letter-spacing: 0.02em;
+  text-align: center;
+}
