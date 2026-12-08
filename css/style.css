@@ -1832,3 +1832,9 @@ iframe {
   .nav-code { display: none !important; }
   .mobile-only .main__container_pages { padding-top: 56px !important; }
 }
+
+/* Life photos (phones) */
+.life-gallery { padding: 8px 24px 48px; }
+.life-gallery__item { margin: 0 0 40px; }
+.life-gallery img { display: block; width: 100%; height: auto; border-radius: 16px; }
+.life-gallery figcaption { margin-top: 14px; text-align: center; font-size: 16px; line-height: 1.5; }
