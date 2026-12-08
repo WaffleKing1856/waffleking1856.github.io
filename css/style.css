@@ -1823,3 +1823,12 @@ iframe {
     padding-top: 130px !important;
   }
 }
+
+/* ===== One-page phone layout: hide desktop-only parts, show combined sections ===== */
+.mobile-only { display: none; }
+@media (max-width: 767px) {
+  .mobile-only { display: block; }
+  .phone-hide { display: none !important; }
+  .nav-code { display: none !important; }
+  .mobile-only .main__container_pages { padding-top: 56px !important; }
+}
