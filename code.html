@@ -1,107 +1,26 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="icon" type="image/png" href="img/favicon.png" />
-  <title>Enter Code | Matt Wright</title>
-  <link rel="stylesheet" href="css/style.css" />
-  <meta name="description" content="He's single, ladies. Read the stories, check the testimonials, and submit your girlfriend application." />
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="Enter Code | Matt Wright" />
-  <meta property="og:description" content="He's single, ladies. Read the stories, check the testimonials, and submit your girlfriend application." />
-  <meta property="og:image" content="https://waffleking1856.github.io/img/og.jpg" />
-  <meta property="og:url" content="https://waffleking1856.github.io/code.html" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <style>
-    .code-input {
-      width: 200px;
-      padding: 10px;
-      font-size: 16px;
-      margin: 20px 0;
-      text-align: center;
-      border: 2px solid #333;
-      border-radius: 5px;
-    }
-    
-    .code-submit {
-      padding: 10px 20px;
-      font-size: 16px;
-      background-color: #333;
-      color: white;
-      border: none;
-      border-radius: 5px;
-      cursor: pointer;
-    }
-
-    .code-submit:hover {
-      background-color: #555;
-    }
-
-    .code-form {
-      text-align: center;
-      margin: 50px auto;
-      max-width: 400px;
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Enter Code</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0d2229">
+<link rel="icon" href="photos/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="site.css">
+<style>form{max-width:340px;margin:24vh auto 0;padding:0 20px;display:grid;gap:14px}label{font-size:33px;line-height:1.1;font-weight:800}input,form button{font:inherit;font-size:18px;height:56px;border-radius:16px;border:0;padding:0 18px}input{background:var(--sand);color:var(--ink)}form button{background:var(--berry);color:#fff;font-weight:800;cursor:pointer}</style>
 </head>
-
 <body>
-  <div class="wrapper">
-    <header class="header">
-      <div class="header__container">
-        <a href="index.html" class="header__logo logo">MW</a>
-        <div class="header__navigation">
-          <div class="header__menu menu">
-            <nav class="menu__body">
-              <ul class="menu__list">
-                <li class="menu__item"><a href="index.html" class="menu__link">Home</a></li>
-              </ul>
-            </nav>
-          </div>
-          <div class="header__actions actions-header">
-            <button type="button" class="menu__icon icon-menu" aria-label="Open menu"><span></span></button>
-          </div>
-        </div>
-      </div>
-    </header>
-    <main class="page">
-      <section class="page__main main main_code main_pages">
-        <div class="main__container main__container_pages">
-          <h1 class="main__title">Enter Code</h1>
-          <div class="main__text main__text_pages">
-            Enter your special code below
-          </div>
-          <div class="code-form">
-            <input type="text" class="code-input" id="codeInput" placeholder="Enter your code">
-            <br>
-            <button class="code-submit" onclick="checkCode()">Submit</button>
-          </div>
-        </div>
-      </section>
-    </main>
-    <footer class="footer">
-      <div class="footer__container">
-        <div class="footer__policy">All applications are final. No refunds.</div>
-        <a href="index.html" class="footer__logo logo">MW</a>
-        <div class="footer__copyright">Copyright © 2026 – All Rights Reserved</div>
-      </div>
-    </footer>
-  </div>
-  <script>
-    function checkCode() {
-      const code = document.getElementById('codeInput').value.toLowerCase();
-      if (code === 'suika') {
-        window.location.href = 'melon.html';
-      } else if (code === 'flap') {
-        window.location.href = 'flap.html';
-      } else {
-        alert('Invalid code. Please try again.');
-      }
-    }
-  </script>
-  <script src="js/script.js"></script>
+<form id="f"><label for="c">Enter your special code</label><input id="c" autocomplete="off" autocapitalize="off"><button>Submit</button></form>
+<script>
+document.getElementById('f').onsubmit = e => {
+  e.preventDefault();
+  const to = { suika: 'melon.html', flap: 'flap.html' }[document.getElementById('c').value.trim().toLowerCase()];
+  if (to) location.href = to; else alert('Invalid code. Please try again.');
+};
+</script>
 </body>
-
 </html>

@@ -1,0 +1,53 @@
+:root{--sea:#0d2229;--card:#17333c;--line:#2b4b55;--sand:#f0e4cc;--ink:#14262c;--berry:#c22f49;--mist:#a9c0c4}
+*{box-sizing:border-box;margin:0}
+html{background:var(--sea);scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:500 17px/1.5 "Bricolage Grotesque",system-ui,sans-serif;color:var(--sand);overflow-x:clip}
+img{display:block;width:100%}
+.profile{max-width:480px;margin:0 auto;padding:0 14px calc(118px + env(safe-area-inset-bottom));display:grid;grid-template-columns:minmax(0,1fr);gap:14px;transform-origin:50% 90vh}
+.hero{position:relative;margin:0 -14px;height:min(82svh,720px)}
+.hero img{height:100%;object-fit:cover;object-position:58% 40%}
+.hero::after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,var(--sea) 96%)}
+.hero h1{position:absolute;z-index:1;left:20px;bottom:10px;font-size:clamp(44px,13vw,60px);line-height:1;font-weight:800;letter-spacing:-.03em}
+.hero h1 span{font-weight:400}
+.bio{padding:2px 6px 8px;font-size:20px;line-height:1.4;text-wrap:pretty}
+.facts{list-style:none;padding:0 0 6px;display:flex;flex-wrap:wrap;gap:8px}
+.facts li{border:1px solid var(--line);border-radius:99px;padding:7px 14px;font-size:15px}
+.photo{border-radius:22px;overflow:hidden;background:var(--card)}
+.photo img{aspect-ratio:4/5;object-fit:cover}
+.photo.wide img{aspect-ratio:4/3}
+figcaption{padding:14px 20px 18px;text-wrap:pretty}
+.say{border-radius:22px;padding:26px 22px 30px;background:var(--card)}
+.say h2{font-size:16px;font-weight:500;color:var(--mist);margin-bottom:10px}
+.say p{font-size:33px;line-height:1.08;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
+.say p+p{font-size:17px;line-height:1.45;font-weight:500;letter-spacing:0;margin-top:14px;text-wrap:pretty}
+.sand{background:var(--sand);color:var(--ink)}.sand h2{color:#5a6460}
+.berry{background:var(--berry);color:#fff}.berry h2{color:#ffe1e3}
+.rail{margin:0 -14px;padding:0 14px;display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:14px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.rail figure{flex:0 0 74%;scroll-snap-align:start}
+.rail b{display:block;font-size:19px;line-height:1.25}
+.rail figcaption{color:var(--mist);font-size:15px}.rail b{color:var(--sand)}
+.label{font-size:16px;font-weight:500;color:var(--mist);padding:12px 6px 0}
+.reviews{border-radius:22px;background:var(--card);padding:4px 20px}
+details+details{border-top:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:52px 1fr;gap:14px;padding:18px 0}
+summary::-webkit-details-marker{display:none}
+summary img{width:52px;height:52px;border-radius:50%;object-fit:cover}
+summary q{display:block;font-size:20px;line-height:1.25;font-weight:700;text-wrap:pretty}
+summary small{display:block;margin-top:6px;font-size:14px;color:var(--mist)}
+summary i{display:block;font-style:normal;text-decoration:underline;text-underline-offset:3px}
+summary i::after{content:"Full review"}
+[open] summary i::after{content:"Close"}
+details p{padding:0 0 20px 66px;font-size:16px}
+dl{display:grid;grid-template-columns:auto 1fr;gap:10px 18px}
+dt{color:var(--mist)}dd{margin:0;font-weight:700}
+.bar{position:fixed;z-index:5;inset:auto 0 0;padding:26px 14px calc(16px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:12px;background:linear-gradient(transparent,var(--sea) 55%);pointer-events:none}
+.bar>*{pointer-events:auto;height:60px;border-radius:99px;border:0;font:inherit;cursor:pointer;display:grid;place-items:center}
+.pass{flex:none;width:60px;padding:0;background:var(--sand);color:var(--ink)}
+.apply{flex:0 1 378px;grid-auto-flow:column;justify-content:center;gap:10px;background:var(--berry);color:#fff;font-size:20px;font-weight:800;text-decoration:none}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.leave{animation:leave .45s ease-in forwards}.back{animation:back .5s cubic-bezier(.2,1.2,.4,1)}
+@keyframes leave{to{transform:translateX(-120vw) rotate(-16deg)}}
+@keyframes back{from{transform:scale(.9);opacity:0}}
+@media(min-width:640px){.hero{margin:24px 0 0;border-radius:26px;overflow:hidden}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.leave,.back{animation-duration:.01s}}
